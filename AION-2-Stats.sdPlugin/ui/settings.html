@@ -5,56 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AION 2 Stats</title>
   <script src="sdpi-components.js"></script>
-  <style>
-    :root { color-scheme: dark; font: 13px system-ui, sans-serif; }
-    body { margin: 0; padding: 16px; color: #e9edf3; background: #202124; }
-    label { display: block; margin: 0 0 14px; color: #bfc5cf; }
-    input, select { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 8px 9px; border: 1px solid #4c5057; border-radius: 4px; color: #f5f6f8; background: #2b2d31; font: inherit; }
-    input:focus, select:focus { border-color: #57d5d2; outline: none; }
-    .hint { margin: -6px 0 14px; color: #c4cad4; font-size: 11px; line-height: 1.5; }
-    .status { min-height: 28px; padding-top: 2px; color: #57d5d2; font-size: 11px; line-height: 1.45; }
-    .status[data-state="pending"] { color: #e6c67a; }
-    .status[data-state="error"] { color: #ff8b8b; }
-    .update-check { margin: 0 0 16px; padding: 10px 11px; border: 1px solid #3d4148; border-left: 3px solid #57d5d2; border-radius: 6px; background: #27292d; font-size: 11px; line-height: 1.5; }
-    .update-check[data-state="available"] { border-left-color: #e6c67a; }
-    .update-check[data-state="error"] { border-left-color: #ff8b8b; }
-    .update-check strong, .update-check span { display: block; }
-    .update-check strong { margin-bottom: 3px; color: #e9edf3; }
-    .update-check a { display: inline-block; margin-top: 4px; color: #75d9d6; text-decoration: none; }
-    .update-check a:hover { text-decoration: underline; }
-  </style>
+  <link rel="stylesheet" href="inspector.css">
 </head>
 <body>
-  <section class="update-check" data-update-check data-current-version="1.1.0" data-state="pending" role="status" aria-live="polite">
-    <strong>AION 2 Stats · v1.1.0</strong>
-    <span data-update-message>Suche nach Updates …</span>
-    <a data-update-link href="https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/latest" target="_blank" rel="noopener">Alle GitHub-Releases ansehen</a>
-  </section>
-  <label for="characterName">Charaktername
-    <input id="characterName" type="text" maxlength="40" autocomplete="off" placeholder="z. B. MeinChar">
-  </label>
-  <label for="region">Region
-    <select id="region">
-      <option value="eu">Europa</option>
-      <option value="nae">Nordamerika Ost</option>
-      <option value="naw">Nordamerika West</option>
-      <option value="la">Südamerika</option>
-      <option value="as">Asien</option>
-    </select>
-  </label>
-  <label for="server">Server (optional, hilft bei gleichen Namen)
-    <input id="server" type="text" maxlength="40" autocomplete="off" placeholder="z. B. Lumiel">
-  </label>
-  <label for="refreshMinutes">Aktualisierung
-    <select id="refreshMinutes">
-      <option value="1">Jede Minute</option>
-      <option value="5" selected>Alle 5 Minuten</option>
-      <option value="10">Alle 10 Minuten</option>
-      <option value="30">Alle 30 Minuten</option>
-    </select>
-  </label>
-  <p class="hint"><strong>Wichtig:</strong> Den Spielernamen in das Feld „Charaktername“ hier eintragen. Das Feld „Titel“ oben benennt nur die Taste. Name und Region werden automatisch gespeichert; danach wird das öffentliche Profil gesucht. Ein Tastendruck lädt die Werte sofort neu. Ein Charakterwechsel im Spiel wird derzeit nicht automatisch erkannt; die Taste zeigt den hier eingestellten Charakter.</p>
+  <header><h1 id="panelTitle">Charakterwerte</h1></header>
+  <fieldset>
+    <legend>Öffentliches Profil</legend>
+    <label for="characterName">Charaktername
+      <input id="characterName" type="text" maxlength="40" autocomplete="off" placeholder="z. B. MeinChar">
+    </label>
+    <label for="region">Region
+      <select id="region">
+        <option value="eu">Europa</option>
+        <option value="nae">Nordamerika Ost</option>
+        <option value="naw">Nordamerika West</option>
+        <option value="la">Südamerika</option>
+        <option value="as">Asien</option>
+      </select>
+    </label>
+    <label for="server">Server (optional, hilft bei gleichen Namen)
+      <input id="server" type="text" maxlength="40" autocomplete="off" placeholder="z. B. Lumiel">
+    </label>
+  </fieldset>
   <div id="status" class="status" role="status">Bitte Charaktername und Region eintragen.</div>
+  <fieldset>
+    <legend>Abfrage</legend>
+    <label for="refreshMinutes">Aktualisierung
+      <select id="refreshMinutes">
+        <option value="1">Jede Minute</option>
+        <option value="5" selected>Alle 5 Minuten</option>
+        <option value="10">Alle 10 Minuten</option>
+        <option value="30">Alle 30 Minuten</option>
+      </select>
+    </label>
+  </fieldset>
+  <p class="hint">Name, Region und Server werden automatisch gespeichert. Ein Tastendruck lädt die Werte sofort neu. Die Taste zeigt den hier ausgewählten Charakter.</p>
 
   <script>
     (() => {
@@ -149,6 +134,11 @@
       }
     })();
   </script>
+  <section class="update-check" data-update-check data-current-version="1.2.0" data-state="pending" role="status" aria-live="polite">
+    <strong>AION 2 Stats · v1.2.0</strong>
+    <span data-update-message>Suche nach Updates …</span>
+    <a data-update-link href="https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/latest" target="_blank" rel="noopener">Alle GitHub-Releases ansehen</a>
+  </section>
   <script src="update-check.js"></script>
 </body>
 </html>

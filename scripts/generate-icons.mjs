@@ -87,16 +87,6 @@ const navy = [11, 20, 34, 255];
 const aqua = [87, 213, 210, 255];
 const white = [255, 255, 255, 255];
 
-function makeActionIcon(size) {
-	const scale = size / 56;
-	return png(size, size, ({ roundedRect, star }) => {
-		roundedRect(3 * scale, 3 * scale, 50 * scale, 50 * scale, 12 * scale, navy);
-		roundedRect(5 * scale, 5 * scale, 46 * scale, 46 * scale, 10 * scale, aqua);
-		roundedRect(8 * scale, 8 * scale, 40 * scale, 40 * scale, 8 * scale, navy);
-		star(28 * scale, 27 * scale, 17 * scale, 8 * scale, aqua);
-	});
-}
-
 const categoryIcon = png(28, 28, ({ star }) => star(14, 14, 13, 6, white));
 const categoryIcon2x = png(56, 56, ({ star }) => star(28, 28, 26, 12, white));
 function makeKeyIcon(size) {
@@ -109,16 +99,45 @@ function makeKeyIcon(size) {
 	});
 }
 
-const actionIcon = makeActionIcon(56);
-const actionIcon2x = makeActionIcon(112);
 const keyIcon = makeKeyIcon(144);
 const keyIcon2x = makeKeyIcon(288);
 
 await Promise.all([
-	writeFile(new URL("action.png", outputDirectory), actionIcon),
-	writeFile(new URL("action@2x.png", outputDirectory), actionIcon2x),
 	writeFile(new URL("category.png", outputDirectory), categoryIcon),
 	writeFile(new URL("category@2x.png", outputDirectory), categoryIcon2x),
 	writeFile(new URL("key.png", outputDirectory), keyIcon),
 	writeFile(new URL("key@2x.png", outputDirectory), keyIcon2x),
 ]);
+
+const actionDirectory = new URL("actions/", outputDirectory);
+await mkdir(actionDirectory, { recursive: true });
+
+function pickerIcon(size, action) {
+	const scale = size / 28;
+	const drawGlyph = ({ roundedRect, circle, star }) => {
+		const box = (x, y, width, height, radius, color) =>
+			roundedRect(x * scale, y * scale, width * scale, height * scale, radius * scale, color);
+		box(1, 1, 26, 26, 6, navy);
+		if (action === "character") {
+			box(6, 15, 4, 7, 1, aqua);
+			box(12, 10, 4, 12, 1, aqua);
+			box(18, 5, 4, 17, 1, aqua);
+		} else if (action === "shugo") {
+			circle(14 * scale, 14 * scale, 9 * scale, white);
+			circle(14 * scale, 14 * scale, 7 * scale, navy);
+			box(13, 8, 2, 7, 0, white);
+			box(14, 13, 5, 2, 0, white);
+		} else {
+			const gold = [244, 206, 133, 255];
+			star(14 * scale, 14 * scale, 10 * scale, 4 * scale, gold);
+		}
+	};
+	return png(size, size, drawGlyph);
+}
+
+await Promise.all(
+	["character", "shugo", "invasion"].flatMap((action) => [
+		writeFile(new URL(action + ".png", actionDirectory), pickerIcon(56, action)),
+		writeFile(new URL(action + "@2x.png", actionDirectory), pickerIcon(112, action)),
+	]),
+);

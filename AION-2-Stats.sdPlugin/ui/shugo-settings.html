@@ -5,73 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AION 2 Event-Timer</title>
   <script src="sdpi-components.js"></script>
-  <style>
-    :root { color-scheme: dark; font: 13px system-ui, sans-serif; }
-    body { margin: 0; padding: 16px; color: #e9edf3; background: #202124; }
-    label { display: block; margin: 0 0 14px; color: #bfc5cf; }
-    select { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 8px 9px; border: 1px solid #4c5057; border-radius: 4px; color: #f5f6f8; background: #2b2d31; font: inherit; }
-    .toggle { display: flex; align-items: flex-start; gap: 9px; line-height: 1.45; }
-    .toggle input { margin: 2px 0 0; accent-color: #e6c67a; }
-    .range-heading { display: flex; justify-content: space-between; align-items: center; }
-    input[type="range"] { box-sizing: border-box; width: 100%; margin: 9px 0 0; accent-color: #e6c67a; }
-    .hint { color: #c4cad4; font-size: 11px; line-height: 1.5; }
-    .update-check { margin: 0 0 16px; padding: 10px 11px; border: 1px solid #3d4148; border-left: 3px solid #57d5d2; border-radius: 6px; background: #27292d; font-size: 11px; line-height: 1.5; }
-    .update-check[data-state="available"] { border-left-color: #e6c67a; }
-    .update-check[data-state="error"] { border-left-color: #ff8b8b; }
-    .update-check strong, .update-check span { display: block; }
-    .update-check strong { margin-bottom: 3px; color: #e9edf3; }
-    .update-check a { display: inline-block; margin-top: 4px; color: #75d9d6; text-decoration: none; }
-    .update-check a:hover { text-decoration: underline; }
-  </style>
+  <link rel="stylesheet" href="inspector.css">
 </head>
 <body>
-  <section class="update-check" data-update-check data-current-version="1.1.0" data-state="pending" role="status" aria-live="polite">
-    <strong>AION 2 Stats · v1.1.0</strong>
-    <span data-update-message>Suche nach Updates …</span>
-    <a data-update-link href="https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/latest" target="_blank" rel="noopener">Alle GitHub-Releases ansehen</a>
-  </section>
-  <label for="region">Serverregion
-    <select id="region">
-      <option value="eu">Europa</option>
-      <option value="nae">Nordamerika Ost</option>
-      <option value="naw">Nordamerika West</option>
-      <option value="la">Südamerika</option>
-      <option value="as">Asien</option>
-    </select>
-  </label>
-  <label for="alertMinutes">Vorwarnung vor dem Start
-    <select id="alertMinutes">
-      <option value="0">Aus</option>
-      <option value="1">1 Minute</option>
-      <option value="3">3 Minuten</option>
-      <option value="5">5 Minuten</option>
-      <option value="10">10 Minuten</option>
-    </select>
-  </label>
-  <label for="secondAlertMinutes">Zusätzlicher Signalton
-    <select id="secondAlertMinutes">
-      <option value="0">Keiner</option>
-      <option value="1" selected>1 Minute vorher</option>
-      <option value="3">3 Minuten vorher</option>
-      <option value="5">5 Minuten vorher</option>
-      <option value="10">10 Minuten vorher</option>
-    </select>
-  </label>
-  <label class="toggle" for="soundEnabled">
-    <input id="soundEnabled" type="checkbox" checked>
-    <span>Signaltöne abspielen</span>
-  </label>
-  <label for="soundStyle">Signalton
-    <select id="soundStyle">
-      <option value="soft">Sanft</option>
-      <option value="classic" selected>Klassisch</option>
-      <option value="bright">Hell</option>
-    </select>
-  </label>
-  <label for="soundVolume">
-    <span class="range-heading"><span>Lautstärke</span><output id="soundVolumeValue">40 %</output></span>
-    <input id="soundVolume" type="range" min="0" max="100" step="5" value="40">
-  </label>
+  <header><h1 id="panelTitle">Shugo-Festival</h1></header>
+  <fieldset>
+    <legend>Zeitplan und Vorwarnung</legend>
+    <label for="region">Serverregion
+      <select id="region">
+        <option value="eu">Europa</option>
+        <option value="nae">Nordamerika Ost</option>
+        <option value="naw">Nordamerika West</option>
+        <option value="la">Südamerika</option>
+        <option value="as">Asien</option>
+      </select>
+    </label>
+    <label for="alertMinutes">Vorwarnung vor dem Start
+      <select id="alertMinutes">
+        <option value="0">Aus</option>
+        <option value="1">1 Minute</option>
+        <option value="3">3 Minuten</option>
+        <option value="5">5 Minuten</option>
+        <option value="10">10 Minuten</option>
+      </select>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>Signalton</legend>
+    <label for="secondAlertMinutes">Zusätzlicher Signalton
+      <select id="secondAlertMinutes">
+        <option value="0">Keiner</option>
+        <option value="1" selected>1 Minute vorher</option>
+        <option value="3">3 Minuten vorher</option>
+        <option value="5">5 Minuten vorher</option>
+        <option value="10">10 Minuten vorher</option>
+      </select>
+    </label>
+    <label class="toggle" for="soundEnabled">
+      <input id="soundEnabled" type="checkbox" checked>
+      <span>Signaltöne abspielen</span>
+    </label>
+    <label for="soundStyle">Signalton
+      <select id="soundStyle">
+        <option value="soft">Sanft</option>
+        <option value="classic" selected>Klassisch</option>
+        <option value="bright">Hell</option>
+      </select>
+    </label>
+    <label for="soundVolume">
+      <span class="range-heading"><span>Lautstärke</span><output id="soundVolumeValue">40 %</output></span>
+      <input id="soundVolume" type="range" min="0" max="100" step="5" value="40">
+    </label>
+  </fieldset>
   <p class="hint" id="timerHint">Der erste Ton ertönt beim Beginn der Vorwarnung; der zusätzliche Ton ist optional und kann zeitlich abweichen. Gleiche Zeitpunkte lösen nur einen Ton aus. Lautstärke 0 schaltet den Ton stumm. Das Festival startet laut Zeitplan jede volle Stunde; die Anmeldung ist in den ersten drei Minuten offen. In den letzten 30 Sekunden blinkt das Shugo-Logo. Einstellungen gelten nur für diese Taste.</p>
   <script>
     (() => {
@@ -125,6 +110,8 @@
       client.getConnectionInfo().then((info) => {
         isInvasion = Boolean(info.actionInfo?.action?.endsWith(".invasion"));
         if (isInvasion) {
+          document.body.dataset.event = "invasion";
+          document.getElementById("panelTitle").textContent = "Dimensionsüberfall";
           document.getElementById("timerHint").textContent = "Der Timer zählt zum regulären Termin um Minute 30. Das Zeitfenster dauert drei Minuten. In den letzten 30 Sekunden blinkt das Symbol. Die Signaltöne sind optional und die Einstellungen gelten für diese Taste.";
         }
         applySettings(info.actionInfo?.payload?.settings || {});
@@ -132,6 +119,11 @@
       });
     })();
   </script>
+  <section class="update-check" data-update-check data-current-version="1.2.0" data-state="pending" role="status" aria-live="polite">
+    <strong>AION 2 Stats · v1.2.0</strong>
+    <span data-update-message>Suche nach Updates …</span>
+    <a data-update-link href="https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/latest" target="_blank" rel="noopener">Alle GitHub-Releases ansehen</a>
+  </section>
   <script src="update-check.js"></script>
 </body>
 </html>

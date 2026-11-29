@@ -1,4 +1,11 @@
 # Änderungsprotokoll
+
+## 1.2.0 — Klarere Anzeigen
+
+- Neue Charaktertaste mit größeren Zahlen und getrennten Zeilen für Kampfkraft und Item-Level. Charakterdaten, Änderungen, Status und letzte Aktualisierung bleiben sichtbar.
+- Größere Countdowns und ein einheitlicher Aufbau für Shugo-Festival und Dimensionsüberfall. Eventname, Icon, Region und Vorwarnung bleiben sichtbar.
+- Unterschiedliche Icons in der Aktionsliste und neu gruppierte Einstellungen für alle Tasten.
+- Tasten und Einstellungen aus 1.1.0 werden übernommen.
 ## 1.1.0 — Dimensionsüberfall
 
 - Neue Aktion zum nächsten geplanten Dimensionsüberfall zur Minute 30, mit Überfall-Icon und Anzeige des Beitrittsfensters.

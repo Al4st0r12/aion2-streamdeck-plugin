@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "Actions": [
     {
-      "Icon": "imgs/action",
+      "Icon": "imgs/actions/character",
       "Name": "AION 2 CP & Gearscore",
       "PropertyInspectorPath": "ui/settings.html",
       "States": [
@@ -15,7 +15,7 @@
       "UUID": "com.al4st0r12.aion2stats.character"
     },
     {
-      "Icon": "imgs/action",
+      "Icon": "imgs/actions/shugo",
       "Name": "Nächstes Shugo-Festival",
       "PropertyInspectorPath": "ui/shugo-settings.html",
       "States": [
@@ -28,7 +28,7 @@
       "UUID": "com.al4st0r12.aion2stats.shugo"
     },
     {
-      "Icon": "imgs/action",
+      "Icon": "imgs/actions/invasion",
       "Name": "Nächster Dimensionsüberfall",
       "PropertyInspectorPath": "ui/shugo-settings.html",
       "States": [
@@ -66,6 +66,6 @@
     "MinimumVersion": "7.1"
   },
   "UUID": "com.al4st0r12.aion2stats",
-  "Version": "1.1.0.0",
+  "Version": "1.2.0.0",
   "URL": "https://bbaion.nightclubcity.de/"
 }

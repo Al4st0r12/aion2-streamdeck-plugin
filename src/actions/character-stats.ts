@@ -11,6 +11,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { lookupCharacter, type CharacterStats } from "../aion2-api";
 
+import { keyFace, keyLabel } from "./key-art";
+
 type Settings = {
 	characterName?: string;
 	region?: string;
@@ -63,16 +65,6 @@ function savedHistory(settings: Settings): { lastStats?: CharacterStats; lastUpd
 		lastStats,
 		lastUpdatedAt: lastUpdatedAt && Number.isFinite(lastUpdatedAt.getTime()) ? lastUpdatedAt : undefined,
 	};
-}
-
-function escapeXml(value: string): string {
-	return value.replace(/[<>&"']/g, (character) => ({
-		"<": "&lt;",
-		">": "&gt;",
-		"&": "&amp;",
-		"\"": "&quot;",
-		"'": "&apos;",
-	}[character]!));
 }
 
 function formatNumber(value: number): string {
@@ -130,61 +122,55 @@ function statChange(current: number, previous: number | undefined, connection: C
 		: { label: `▼ -${formatNumber(Math.abs(difference))}`, color: "#ff8888" };
 }
 
-function statsSvg(data: CharacterStats, previous?: CharacterStats, lastUpdatedAt?: Date, connection: ConnectionStatus = "online"): string {
-	const name = escapeXml(data.name.length > 13 ? `${data.name.slice(0, 12)}…` : data.name);
-	const cp = formatNumber(data.combatPower);
-	const gs = formatNumber(data.gearScore);
-	const cpChange = statChange(data.combatPower, previous?.combatPower, connection);
-	const gearChange = statChange(data.gearScore, previous?.gearScore, connection);
-	const classData = classInfo(data.className);
-	const meta = escapeXml(data.level > 0 ? `${classData.label} · LV ${data.level}` : "LETZTER GESPEICHERTER STAND");
-	const server = escapeXml(data.serverName.toLocaleUpperCase());
-	const connectionLabel = connection === "online" ? "ONLINE" : connection === "offline" ? "OFFLINE" : "PRÜFE";
-	const connectionColor = connection === "online" ? "#8df0a4" : connection === "offline" ? "#ff8888" : "#e6c67a";
-	const classIcon = classData.icon ? iconData(classData.icon) : "";
-	const classBadge = classIcon
-		? `<image x="8" y="8" width="34" height="34" href="${classIcon}" preserveAspectRatio="xMidYMid meet"/>`
-		: `<text x="25" y="29" fill="#78f2fb" font-family="Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle">AION 2</text>`;
-	const powerIcon = iconData("profile_power_icon_pc.png");
-	const levelIcon = iconData("profile_level_icon_pc.png");
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172a3c"/><stop offset=".48" stop-color="#0a1724"/><stop offset="1" stop-color="#11111a"/></linearGradient>
-  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#78f2fb"/><stop offset=".52" stop-color="#426b7b"/><stop offset="1" stop-color="#bda66f"/></linearGradient>
-  <linearGradient id="power" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#78f2fb"/></linearGradient>
-  <linearGradient id="gear" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4d5"/><stop offset="1" stop-color="#d4ad65"/></linearGradient>
-</defs>
-<rect width="144" height="144" rx="16" fill="url(#bg)"/><rect x="3" y="3" width="138" height="138" rx="14" fill="none" stroke="url(#edge)" stroke-opacity=".8" stroke-width="1.5"/>
-<path d="M9 48.5h126M10 96.5h124" stroke="#456075" stroke-opacity=".72" stroke-width="1"/>
-<path d="M8 52h128v40H8zM8 100h128v36H8z" fill="#fff" fill-opacity=".025"/>
-${classBadge}
-<text x="47" y="15" fill="#78f2fb" font-family="Arial,sans-serif" font-size="7" font-weight="700" letter-spacing="1.4">AION 2</text>
-<text x="136" y="15" fill="${connectionColor}" font-family="Arial,sans-serif" font-size="5.8" font-weight="700" text-anchor="end">${connectionLabel} ${updateTime(lastUpdatedAt)}</text>
-<text x="47" y="30" fill="#fff7e8" font-family="Arial,sans-serif" font-size="12.5" font-weight="700">${name}</text>
-<text x="47" y="42" fill="#a8bac4" font-family="Arial,sans-serif" font-size="7.4" font-weight="700" letter-spacing=".35">${meta}</text>
-<image x="10" y="55" width="31" height="31" href="${powerIcon}" preserveAspectRatio="xMidYMid meet"/>
-<text x="45" y="64" fill="#89a5b5" font-family="Arial,sans-serif" font-size="7.2" font-weight="700" letter-spacing=".7">KAMPFKRAFT</text>
-<text x="136" y="64" fill="${cpChange.color}" font-family="Arial,sans-serif" font-size="6.2" font-weight="700" text-anchor="end">${cpChange.label}</text>
-<text x="44" y="87" fill="url(#power)" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="-.45">${cp}</text>
-<image x="10" y="102" width="31" height="31" href="${levelIcon}" preserveAspectRatio="xMidYMid meet"/>
-<text x="45" y="111" fill="#b9a779" font-family="Arial,sans-serif" font-size="7.2" font-weight="700" letter-spacing=".7">ITEM-LEVEL</text>
-<text x="136" y="111" fill="${gearChange.color}" font-family="Arial,sans-serif" font-size="6.2" font-weight="700" text-anchor="end">${gearChange.label}</text>
-<text x="44" y="134" fill="url(#gear)" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="-.45">${gs}</text>
-<text x="136" y="134" fill="#738a99" font-family="Arial,sans-serif" font-size="6.8" font-weight="700" text-anchor="end">${server}</text>
-</svg>`;
+function statRow(
+	y: number,
+	label: string,
+	value: string,
+	icon: string,
+	color: string,
+	change: ReturnType<typeof statChange>,
+): string {
+	const numberWidth = Array.from(value).reduce((width, digit) => width + (digit === "." ? 0.28 : 0.56), 0);
+	const numberSize = Math.min(26, Math.floor(87 / numberWidth));
+	const changeSize = Math.min(9, Math.floor(92 / change.label.length));
+	return `<rect x="8" y="${y}" width="128" height="38" rx="7" fill="#090f19" fill-opacity=".68"/>
+<image x="12" y="${y + 6}" width="28" height="28" href="${icon}" preserveAspectRatio="xMidYMid meet"/>
+<text x="44" y="${y + 12}" fill="${color}" font-size="8.5">${label}</text>
+<text x="131" y="${y + 12}" fill="${change.color}" text-anchor="end" font-size="${changeSize}">${change.label}</text>
+<text x="43" y="${y + 33}" fill="#f5f8ff" font-size="${numberSize}">${value}</text>`;
 }
 
-function placeholderSvg(message: string, hint = "Taste zum erneuten Laden", footer = "AION 2 · ÖFFENTLICHES PROFIL"): string {
-	const text = escapeXml(message.slice(0, 24));
-	const hintText = escapeXml(hint.slice(0, 32));
-	const footerText = escapeXml(footer.slice(0, 32));
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
-<rect width="144" height="144" rx="22" fill="#0b1422"/><rect x="4" y="4" width="136" height="136" rx="19" fill="none" stroke="#57d5d2" stroke-width="2.5"/>
-<text x="72" y="42" fill="#57d5d2" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">AION 2</text>
-<text x="72" y="74" fill="#e7edf5" font-family="Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle">${text}</text>
-<text x="72" y="94" fill="#b3c0ca" font-family="Arial,sans-serif" font-size="8" text-anchor="middle">${hintText}</text>
-<text x="72" y="126" fill="#8393a8" font-family="Arial,sans-serif" font-size="7" text-anchor="middle">${footerText}</text>
-</svg>`;
+function statsSvg(data: CharacterStats, previous?: CharacterStats, lastUpdatedAt?: Date, connection: ConnectionStatus = "online"): string {
+	const classData = classInfo(data.className);
+	const classIcon = classData.icon && iconData(classData.icon);
+	const details = data.level > 0 ? `${classData.label} · LV ${data.level}` : "GESPEICHERTER STAND";
+	const name = keyLabel(data.name, 21);
+	const server = data.serverName.toLocaleUpperCase();
+	const serverSize = Math.min(8.5, 88 / Math.min(server.length || 1, 13));
+	const nameSize = Math.min(15, Math.floor(148 / Math.min(Array.from(data.name).length || 1, 21)));
+	const status = connection === "online" ? "ONLINE" : connection === "offline" ? "OFFLINE" : "PRÜFE";
+	const statusColor = connection === "online" ? "#8df0a4" : connection === "offline" ? "#ff9a96" : "#f3cf82";
+	const classBadge = classIcon
+		? `<image x="9" y="9" width="31" height="31" href="${classIcon}" preserveAspectRatio="xMidYMid meet"/>`
+		: '<text x="25" y="27" fill="#9cdef1" font-size="8" text-anchor="middle">AION 2</text>';
+	return keyFace("#80def0", `
+${classBadge}
+<text x="43" y="24" fill="#f5f8ff" font-size="${nameSize}">${name}</text>
+<text x="44" y="37" fill="#c3d1e0" font-size="8.5">${keyLabel(details, 25)}</text>
+${statRow(45, "KAMPFKRAFT", formatNumber(data.combatPower), iconData("profile_power_icon_pc.png"), "#92e1f5", statChange(data.combatPower, previous?.combatPower, connection))}
+${statRow(87, "ITEM-LEVEL", formatNumber(data.gearScore), iconData("profile_level_icon_pc.png"), "#f4cd84", statChange(data.gearScore, previous?.gearScore, connection))}
+<text x="10" y="137" fill="#bfd0e1" font-size="${serverSize}">${keyLabel(server, 13)}</text>
+<text x="134" y="137" fill="${statusColor}" font-size="8.5" text-anchor="end">${status} · ${updateTime(lastUpdatedAt)}</text>`);
+}
+
+function placeholderSvg(message: string, hint = "Taste zum erneuten Laden", footer = "ÖFFENTLICHES PROFIL"): string {
+	const titleSize = Math.min(13, Math.floor(205 / Math.min(message.length, 34)));
+	return keyFace("#80def0", `
+<text x="72" y="29" fill="#9de5f5" font-size="13" text-anchor="middle">AION 2</text>
+<path d="M17 40h110" stroke="#465970"/>
+<text x="72" y="66" fill="#f5f8ff" font-size="${titleSize}" text-anchor="middle">${keyLabel(message, 34)}</text>
+<text x="72" y="88" fill="#bed0e2" font-size="8.8" text-anchor="middle">${keyLabel(hint, 33)}</text>
+<text x="72" y="128" fill="#a5bbd0" font-size="8" text-anchor="middle">${keyLabel(footer, 32)}</text>`);
 }
 
 function explainError(error: unknown): { title: string; hint: string } {
