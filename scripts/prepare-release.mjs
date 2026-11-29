@@ -8,9 +8,11 @@ const projectDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url
 const sourcePluginDirectory = path.join(projectDirectory, "AION-2-Stats.sdPlugin");
 const manifestPath = path.join(sourcePluginDirectory, "manifest.json");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+const version = JSON.parse(await readFile(path.join(projectDirectory, "package.json"), "utf8")).version;
+if (manifest.Version !== version + ".0") throw new Error("Die Paketversion und die Manifestversion stimmen nicht überein.");
 const releaseDirectory = path.join(projectDirectory, "release");
 const packagePath = path.join(releaseDirectory, `${manifest.UUID}.streamDeckPlugin`);
-const releasePath = path.join(releaseDirectory, `AION-2-Stats-${manifest.Version}.streamDeckPlugin`);
+const releasePath = path.join(releaseDirectory, `AION-2-Stats-${version}.streamDeckPlugin`);
 const cliPath = path.join(projectDirectory, "node_modules", "@elgato", "cli", "bin", "streamdeck.mjs");
 const stagingDirectory = await mkdtemp(path.join(tmpdir(), "aion2-streamdeck-package-"));
 const stagedPluginDirectory = path.join(stagingDirectory, `${manifest.UUID}.sdPlugin`);

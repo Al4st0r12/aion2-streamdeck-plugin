@@ -34,14 +34,6 @@ type KeyInstanceState = {
 	lastUpdatedAt?: Date;
 	connection: ConnectionStatus;
 };
-// The character currently visible during setup, used only for a new/blank key.
-const FIRST_RUN_SETTINGS: Settings = {
-	characterName: "Azyndralin",
-	region: "eu",
-	server: "Tiamat",
-	refreshMinutes: 5,
-};
-
 const instances = new Map<string, KeyInstanceState>();
 
 function profileSettingsKey(settings: Settings): string {
@@ -284,21 +276,11 @@ function updateInterval(context: string): void {
 	}, interval);
 }
 
-@action({ UUID: "com.codex.aion2stats.character" })
+@action({ UUID: "com.al4st0r12.aion2stats.character" })
 export class CharacterStatsAction extends SingletonAction<Settings> {
 	override onWillAppear(ev: WillAppearEvent<Settings>): void {
 		const action = ev.action as KeyInstance;
-		let settings = ev.payload.settings ?? {};
-		if (!settings.characterName?.trim()) {
-			settings = {
-				...FIRST_RUN_SETTINGS,
-				...settings,
-				characterName: FIRST_RUN_SETTINGS.characterName,
-				server: settings.server?.trim() ? settings.server : FIRST_RUN_SETTINGS.server,
-				region: settings.region || FIRST_RUN_SETTINGS.region,
-			};
-			void action.setSettings(settings);
-		}
+		const settings = ev.payload.settings ?? {};
 		const history = savedHistory(settings);
 		const instance: KeyInstanceState = {
 			action,

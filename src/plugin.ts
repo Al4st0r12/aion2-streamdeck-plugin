@@ -1,8 +1,9 @@
 import streamDeck from "@elgato/streamdeck";
 import { CharacterStatsAction } from "./actions/character-stats";
-import { ShugoTimerAction } from "./actions/shugo-timer";
+import { InvasionTimerAction, ShugoTimerAction } from "./actions/shugo-timer";
 
 streamDeck.logger.setLevel("info");
 streamDeck.actions.registerAction(new CharacterStatsAction());
 streamDeck.actions.registerAction(new ShugoTimerAction());
+streamDeck.actions.registerAction(new InvasionTimerAction());
 streamDeck.connect();

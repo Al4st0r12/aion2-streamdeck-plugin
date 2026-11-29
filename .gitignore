@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.log
 AION-2-Stats.sdPlugin/imgs/aion2/shugo-alert-*.wav
+AION-2-Stats.sdPlugin/bin/
+release/

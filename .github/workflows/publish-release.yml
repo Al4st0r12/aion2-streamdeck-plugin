@@ -32,7 +32,7 @@ jobs:
       - name: Read the plugin version
         id: version
         run: |
-          version=$(node -p 'JSON.parse(require("node:fs").readFileSync("AION-2-Stats.sdPlugin/manifest.json", "utf8")).Version')
+          version=$(node -p 'require("./package.json").version')
           echo "value=${version}" >> "$GITHUB_OUTPUT"
 
       - name: Create the GitHub release and attach the installer

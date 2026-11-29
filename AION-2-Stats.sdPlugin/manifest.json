@@ -12,7 +12,7 @@
         }
       ],
       "Tooltip": "Zeigt Kampfkraft, Item-Level, Änderungswerte, Verbindungsstatus und letzte Aktualisierung.",
-      "UUID": "com.codex.aion2stats.character"
+      "UUID": "com.al4st0r12.aion2stats.character"
     },
     {
       "Icon": "imgs/action",
@@ -25,14 +25,27 @@
         }
       ],
       "Tooltip": "Shugo-Countdown mit einstellbaren Hinweisen, Signalton, Klangstil und Lautstärke.",
-      "UUID": "com.codex.aion2stats.shugo"
+      "UUID": "com.al4st0r12.aion2stats.shugo"
+    },
+    {
+      "Icon": "imgs/action",
+      "Name": "Nächster Dimensionsüberfall",
+      "PropertyInspectorPath": "ui/shugo-settings.html",
+      "States": [
+        {
+          "Image": "imgs/key",
+          "ShowTitle": false
+        }
+      ],
+      "Tooltip": "Zeit bis zum nächsten geplanten Dimensionsüberfall mit Vorwarnung und optionalem Signalton.",
+      "UUID": "com.al4st0r12.aion2stats.invasion"
     }
   ],
   "Author": "Al4st0r12",
   "Category": "AION 2 Stats",
   "CategoryIcon": "imgs/category",
   "CodePath": "bin/plugin.js",
-  "Description": "Zeigt Combat Power und Item-Level mit Änderungsanzeige und Aktualisierungszeit sowie den anpassbaren Countdown zum nächsten Shugo-Festival.",
+  "Description": "Kampfkraft und Item-Level für AION 2 sowie Countdown und Erinnerungen für Shugo-Festival und Dimensionsüberfall.",
   "Icon": "imgs/plugin",
   "Name": "AION 2 Stats",
   "Nodejs": {
@@ -52,7 +65,7 @@
   "Software": {
     "MinimumVersion": "7.1"
   },
-  "UUID": "com.codex.aion2stats",
-  "Version": "1.0.0.0"
+  "UUID": "com.al4st0r12.aion2stats",
+  "Version": "1.1.0.0",
+  "URL": "https://bbaion.nightclubcity.de/"
 }
-

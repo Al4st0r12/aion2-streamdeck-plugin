@@ -1,4 +1,10 @@
 # Änderungsprotokoll
+## 1.1.0 — Dimensionsüberfall
+
+- Neue Aktion zum nächsten geplanten Dimensionsüberfall zur Minute 30, mit Überfall-Icon und Anzeige des Beitrittsfensters.
+- Region, visuelle Vorwarnung, Zusatzton, Klangstil und Lautstärke lassen sich für die neue Taste unabhängig einstellen.
+- Neue Plugin-Kennung. Beim Wechsel von 1.0 oder älter müssen vorhandene Tasten einmal neu angelegt und konfiguriert werden.
+
 
 ## 1.0.0.0 — Update-Hinweis
 
