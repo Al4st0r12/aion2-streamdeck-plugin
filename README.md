@@ -4,7 +4,7 @@
 
 ![AION 2 Stats Banner](assets/brand/plugin-banner.png)
 
-[**Version 1.2.0 herunterladen**](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/download/v1.2.0/AION-2-Stats-1.2.0.streamDeckPlugin) · [Änderungen](CHANGELOG.md) · [Alle Versionen](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases) · [BBAION](https://bbaion.nightclubcity.de/)
+[**Version 1.3.0 herunterladen**](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/download/v1.3.0/AION-2-Stats-1.3.0.streamDeckPlugin) · [Änderungen](CHANGELOG.md) · [Alle Versionen](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases) · [BBAION](https://bbaion.nightclubcity.de/)
 
 ## Was die Tasten anzeigen
 
@@ -16,22 +16,22 @@
 
 Die Eventtasten haben getrennte Einstellungen für Region, Vorwarnung, Zusatzton, Klangstil und Lautstärke. In den letzten 30 Sekunden blinkt das jeweilige Icon. Das reguläre Anmelde- bzw. Beitrittsfenster dauert drei Minuten. Beim Dimensionsüberfall sind Signaltöne zunächst ausgeschaltet.
 
-Seit Version 1.2.0 haben alle drei Tasten einen einheitlichen Aufbau. Werte und Countdown fallen größer aus. Die Listenicons unterscheiden die Aktionen bereits in der Stream-Deck-App.
+Die Charaktertaste zeigt Kampfkraft und Item-Level in zwei Zeilen. Die Änderungen stehen direkt beim jeweiligen Wert. In der Fußzeile stehen Server, Status und Uhrzeit des letzten erfolgreichen Abrufs.
 
 ## Installation
 
 1. Stream Deck 7.1 oder neuer unter Windows oder macOS öffnen.
-2. Die Datei `AION-2-Stats-1.2.0.streamDeckPlugin` herunterladen und doppelklicken.
+2. Die Datei `AION-2-Stats-1.3.0.streamDeckPlugin` herunterladen und doppelklicken.
 3. Die gewünschten Aktionen aus **AION 2 Stats** auf freie Tasten ziehen.
 4. Für die Charaktertaste den Charakternamen und die Region auswählen. Wenn der Name mehrfach vorkommt, zusätzlich den Server eintragen. Die Taste aktualisiert sich standardmäßig alle fünf Minuten. Ein Tastendruck lädt die Werte sofort neu.
 
 **Upgrade von 1.0 oder älter:** Ab 1.1.0 installiert Stream Deck die Erweiterung unter einer neuen Kennung. Ziehe deine Charakter- und Shugo-Aktionen aus dem neu installierten Plugin erneut auf die Tasten und übertrage ihre Einstellungen. Anschließend kannst du den bisherigen Eintrag deinstallieren. [Ältere Versionen](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases) bleiben verfügbar.
 
-Beim Update von 1.1.0 genügt der Doppelklick auf die neue Installationsdatei. Die Kennung und die Einstellungen bleiben gleich.
+Beim Update von 1.1.0 oder neuer genügt der Doppelklick auf die neue Installationsdatei. Die Kennung und die Einstellungen bleiben gleich.
 
 ## Daten und Zeitplan
 
-Das Plugin liest öffentliche Profile von AION 2. Gearscore entspricht dem offiziellen Profilfeld **Item Level**. Jede Taste zeigt den in ihren Einstellungen hinterlegten Charakter. Bei einem Verbindungsfehler bleiben die letzten Werte und deren Aktualisierungszeit sichtbar.
+Das Plugin liest öffentliche Profile von AION 2. Gearscore entspricht dem offiziellen Profilfeld **Item Level**. Jede Taste zeigt den in ihren Einstellungen hinterlegten Charakter. Wenn der Abruf fehlschlägt, bleiben die letzten gespeicherten Werte und deren Abrufzeit sichtbar. Das Einstellungsfenster nennt die Ursache und den nächsten Schritt, etwa bei einem fehlenden Profil, einem Anfragelimit oder einer Verbindungsstörung.
 
 Die Eventtasten verwenden den regulären stündlichen Zeitplan. Wartung, Sonderereignisse und Abweichungen im Spiel werden nicht live abgefragt. In den Einstellungen findest du außerdem die installierte Version und den Link zum neuesten Release.
 

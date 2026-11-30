@@ -25,7 +25,13 @@ input::placeholder { color: #9aabbe; }
 output { color: var(--accent); font-variant-numeric: tabular-nums; }
 input[type="range"] { width: 100%; margin: 6px 0 0; accent-color: var(--accent); }
 .hint { margin: 8px 0 14px; color: var(--secondary); font-size: 11px; }
-.status { margin: 0 0 12px; padding: 7px 9px; border-left: 2px solid currentColor; border-radius: 4px; background: var(--panel); color: var(--accent); font-size: 11px; }
+.status { margin: 0 0 12px; padding: 7px 9px; border-left: 2px solid currentColor; border-radius: 4px; background: var(--panel); color: var(--accent); font-size: 12px; }
+.status[data-state="idle"] { color: #b7c8db; }
+.status[data-state="online"] { color: #a3f0b9; }
+.status[data-state="warning"] { color: #f3cf82; }
+.status strong { display: block; }
+.status p { margin: 3px 0 0; color: var(--text); overflow-wrap: anywhere; }
+.status #status-freshness { color: var(--secondary); font-size: 11px; }
 .status[data-state="pending"] { color: #f3cf82; }
 .status[data-state="error"] { color: #ff9a96; }
 .update-check { padding: 9px 10px; border: 1px solid var(--stroke); border-radius: 7px; background: var(--panel); color: var(--secondary); font-size: 11px; }

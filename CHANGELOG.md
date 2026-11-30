@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 1.3.0 — Klarere Profilmeldungen und neue Charakteranzeige
+
+- Feste Zeilen für Kampfkraft und Item-Level mit Änderungswerten. Server, Status und Abrufzeit stehen in einer eigenen Fußzeile.
+- Das Einstellungsfenster unterscheidet fehlende oder mehrdeutige Profile, Anfragelimits, Verbindungsprobleme sowie Fehler des Profildienstes und zeigt passende nächste Schritte.
+- Gespeicherte Werte bleiben bei einem fehlgeschlagenen Abruf sichtbar. Der Zeitstempel wird nur mit tatsächlich abgerufenen Werten aktualisiert.
+- Statusmeldungen werden der geöffneten Charaktertaste zugeordnet, auch wenn mehrere Profile gleichzeitig aktualisiert werden.
+
 ## 1.2.0 — Klarere Anzeigen
 
 - Neue Charaktertaste mit größeren Zahlen und getrennten Zeilen für Kampfkraft und Item-Level. Charakterdaten, Änderungen, Status und letzte Aktualisierung bleiben sichtbar.
