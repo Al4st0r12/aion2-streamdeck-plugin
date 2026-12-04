@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 1.4.0 — Abyss-Korridor-Zeitplan
+
+- Neue Taste mit Countdown zum nächsten geplanten Artefaktkampf (Donnerstag und Samstag, 21:00 Uhr in der gewählten Serverregion).
+- Korridorzugang, Artefaktbesitz und Gewinner werden nicht geraten oder aus ungeprüften Community-Meldungen übernommen. Nach dem Kampf verweist die Taste auf die Prüfung im Spiel.
+- Neue Regionseinstellung für den Zeitplan und Zeitzonenwechsel.
+
 ## 1.3.0 — Klarere Profilmeldungen und neue Charakteranzeige
 
 - Feste Zeilen für Kampfkraft und Item-Level mit Änderungswerten. Server, Status und Abrufzeit stehen in einer eigenen Fußzeile.

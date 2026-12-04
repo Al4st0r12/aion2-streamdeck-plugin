@@ -127,6 +127,12 @@ function pickerIcon(size, action) {
 			circle(14 * scale, 14 * scale, 7 * scale, navy);
 			box(13, 8, 2, 7, 0, white);
 			box(14, 13, 5, 2, 0, white);
+		} else if (action === "abyss") {
+			const gold = [232, 199, 125, 255];
+			const blue = [66, 154, 197, 255];
+			circle(14 * scale, 14 * scale, 10 * scale, gold);
+			circle(14 * scale, 14 * scale, 7 * scale, navy);
+			star(14 * scale, 14 * scale, 6 * scale, 3 * scale, blue);
 		} else {
 			const gold = [244, 206, 133, 255];
 			star(14 * scale, 14 * scale, 10 * scale, 4 * scale, gold);
@@ -136,7 +142,7 @@ function pickerIcon(size, action) {
 }
 
 await Promise.all(
-	["character", "shugo", "invasion"].flatMap((action) => [
+	["character", "shugo", "invasion", "abyss"].flatMap((action) => [
 		writeFile(new URL(action + ".png", actionDirectory), pickerIcon(56, action)),
 		writeFile(new URL(action + "@2x.png", actionDirectory), pickerIcon(112, action)),
 	]),

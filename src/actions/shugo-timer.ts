@@ -30,7 +30,7 @@ const alertOptions = [0, 1, 3, 5, 10];
 const hourMilliseconds = 3_600_000;
 const soundStyles: SoundStyle[] = ["soft", "classic", "bright"];
 
-const timeZones: Record<string, { name: string; zone: string }> = {
+export const eventTimeZones: Record<string, { name: string; zone: string }> = {
 	eu: { name: "EUROPA", zone: "Europe/Berlin" },
 	nae: { name: "NA OST", zone: "America/New_York" },
 	naw: { name: "NA WEST", zone: "America/Los_Angeles" },
@@ -164,8 +164,8 @@ function timerSvg(event: EventAppearance, regionName: string, now: Date, timeZon
 
 function update(instance: EventInstance, event: EventAppearance, playedWarnings: Set<string>): void {
 	const { action, settings } = instance;
-	const region = timeZones[settings.region ?? "eu"] ? settings.region ?? "eu" : "eu";
-	const selected = timeZones[region]!;
+	const region = eventTimeZones[settings.region ?? "eu"] ? settings.region ?? "eu" : "eu";
+	const selected = eventTimeZones[region]!;
 	const requestedAlert = Number(settings.alertMinutes ?? 5);
 	const alertMinutes = alertOptions.includes(requestedAlert) ? requestedAlert : 5;
 	const requestedSecondAlert = Number(settings.secondAlertMinutes ?? 1);

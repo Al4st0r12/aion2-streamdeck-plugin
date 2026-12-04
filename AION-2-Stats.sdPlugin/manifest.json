@@ -39,13 +39,26 @@
       ],
       "Tooltip": "Zeit bis zum nächsten geplanten Dimensionsüberfall mit Vorwarnung und optionalem Signalton.",
       "UUID": "com.al4st0r12.aion2stats.invasion"
+    },
+    {
+      "Icon": "imgs/actions/abyss",
+      "Name": "Abyss-Korridor / Artefaktdominanz",
+      "PropertyInspectorPath": "ui/abyss-settings.html",
+      "States": [
+        {
+          "Image": "imgs/key",
+          "ShowTitle": false
+        }
+      ],
+      "Tooltip": "Countdown zum nächsten geplanten Artefaktkampf. Sieg und Korridorzugang werden nicht als Live-Daten angezeigt.",
+      "UUID": "com.al4st0r12.aion2stats.abyss"
     }
   ],
   "Author": "Al4st0r12",
   "Category": "AION 2 Stats",
   "CategoryIcon": "imgs/category",
   "CodePath": "bin/plugin.js",
-  "Description": "Kampfkraft und Item-Level für AION 2 sowie Countdown und Erinnerungen für Shugo-Festival und Dimensionsüberfall.",
+  "Description": "Kampfkraft und Item-Level für AION 2 sowie Countdown für Shugo-Festival, Dimensionsüberfall und Artefaktdominanz.",
   "Icon": "imgs/plugin",
   "Name": "AION 2 Stats",
   "Nodejs": {
@@ -66,6 +79,6 @@
     "MinimumVersion": "7.1"
   },
   "UUID": "com.al4st0r12.aion2stats",
-  "Version": "1.3.0.0",
+  "Version": "1.4.0.0",
   "URL": "https://bbaion.nightclubcity.de/"
 }

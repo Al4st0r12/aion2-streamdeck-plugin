@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abyss-Korridor</title>
+  <script src="sdpi-components.js"></script>
+  <link rel="stylesheet" href="inspector.css">
+</head>
+<body>
+  <header><h1>Abyss-Korridor</h1></header>
+  <fieldset>
+    <legend>Region des Zeitplans</legend>
+    <label for="region">Serverregion
+      <select id="region">
+        <option value="eu">Europa</option>
+        <option value="nae">Nordamerika Ost</option>
+        <option value="naw">Nordamerika West</option>
+        <option value="la">Südamerika</option>
+        <option value="as">Asien</option>
+      </select>
+    </label>
+  </fieldset>
+  <p class="hint">Der Countdown folgt dem derzeit öffentlich dokumentierten Global-Zeitplan: Donnerstag und Samstag um 21:00 Uhr in der gewählten Serverregion. Wartungen oder spätere Spielupdates können Zeiten ändern; der Zeitplan wird nicht live abgefragt.</p>
+  <p class="hint">Wichtig: NCSoft veröffentlicht keine offiziellen Live-Ergebnisse pro Server. Gewinner, Artefaktbesitz und Korridorzugang werden deshalb nicht geraten oder aus ungeprüften Community-Meldungen übernommen. Prüfe den tatsächlichen Zugang nach dem Kampf direkt im Spiel.</p>
+  <section class="update-check" data-update-check data-current-version="1.4.0" data-state="pending" role="status" aria-live="polite">
+    <strong>AION 2 Stats · v1.4.0</strong>
+    <span data-update-message>Suche nach Updates …</span>
+    <a data-update-link href="https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/latest" target="_blank" rel="noopener">Alle GitHub-Releases ansehen</a>
+  </section>
+  <script>
+    (() => {
+      const client = SDPIComponents.streamDeckClient;
+      const region = document.getElementById("region");
+      let saveTimer;
+
+      function applySettings(settings = {}) {
+        region.value = settings.region || "eu";
+      }
+
+      async function saveSettings() {
+        try {
+          await client.setSettings({ region: region.value });
+        } catch (error) {
+          // Retry when the selection changes again.
+        }
+      }
+
+      region.addEventListener("change", () => {
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(saveSettings, 150);
+      });
+
+      client.getConnectionInfo().then((info) => {
+        applySettings(info.actionInfo?.payload?.settings || {});
+        client.didReceiveSettings.subscribe((event) => applySettings(event.payload?.settings || {}));
+      });
+    })();
+  </script>
+</body>
+</html>
