@@ -58,7 +58,7 @@
   "Category": "AION 2 Stats",
   "CategoryIcon": "imgs/category",
   "CodePath": "bin/plugin.js",
-  "Description": "Kampfkraft und Item-Level für AION 2 sowie Countdown für Shugo-Festival, Dimensionsüberfall und Artefaktdominanz.",
+  "Description": "Öffentliche AION-2-Charakterwerte mit Profilbild sowie Countdown für Shugo-Festival, Dimensionsüberfall und Artefaktdominanz.",
   "Icon": "imgs/plugin",
   "Name": "AION 2 Stats",
   "Nodejs": {
