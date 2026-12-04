@@ -8,6 +8,7 @@ export type CharacterStats = {
 	level: number;
 	combatPower: number;
 	gearScore: number;
+	profileImageUrl?: string;
 };
 
 export type ProfileIssue = "missing-name" | "not-found" | "ambiguous" | "rate-limited" | "connection" | "timeout" | "unavailable" | "incomplete" | "rejected";
@@ -39,6 +40,7 @@ type CharacterResponse = {
 		className?: string;
 		characterLevel?: number;
 		combatPower?: number;
+		profileImage?: string;
 		serverId?: number | string;
 	};
 	stat?: {
@@ -50,7 +52,7 @@ type CharacterResponse = {
 	};
 };
 
-const USER_AGENT = "AION2StreamDeckStats/1.3.0 (read-only public profile display)";
+const USER_AGENT = "AION2StreamDeckStats/1.5.0 (read-only public profile display)";
 const CACHE_TTL_MS = 60_000;
 const responseCache = new Map<string, { expiresAt: number; value: FetchedProfile }>();
 const inFlight = new Map<string, Promise<FetchedProfile>>();
@@ -98,6 +100,18 @@ async function getJson<T extends object>(url: URL, profileRequest = false): Prom
 function normalizeRegion(region: string): AionRegion {
 	const valid: AionRegion[] = ["eu", "nae", "naw", "la", "as"];
 	return valid.includes(region as AionRegion) ? (region as AionRegion) : "eu";
+}
+
+function publicProfileImageUrl(value?: string): string | undefined {
+	if (!value) return undefined;
+	try {
+		const url = new URL(value);
+		if (url.protocol !== "https:" ||
+			(url.hostname !== "profileimg.plaync.com" && !url.hostname.endsWith(".playnccdn.com"))) return undefined;
+		return url.href;
+	} catch {
+		return undefined;
+	}
 }
 
 async function lookupUncached(characterName: string, server: string, region: AionRegion): Promise<CharacterStats> {
@@ -163,6 +177,7 @@ async function lookupUncached(characterName: string, server: string, region: Aio
 		level: Number(profile.characterLevel) || 0,
 		combatPower: profile.combatPower,
 		gearScore,
+		profileImageUrl: publicProfileImageUrl(profile.profileImage),
 	};
 }
 

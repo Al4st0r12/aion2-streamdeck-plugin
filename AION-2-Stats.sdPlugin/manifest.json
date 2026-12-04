@@ -11,7 +11,7 @@
           "ShowTitle": false
         }
       ],
-      "Tooltip": "Zeigt Kampfkraft, Item-Level, Änderungswerte, Verbindungsstatus und letzte Aktualisierung.",
+      "Tooltip": "Zeigt Kampfkraft und Item-Level. Taste drücken, um zum öffentlichen Profilbild und zurück zu wechseln; jeder Druck aktualisiert die Werte.",
       "UUID": "com.al4st0r12.aion2stats.character"
     },
     {
@@ -79,6 +79,6 @@
     "MinimumVersion": "7.1"
   },
   "UUID": "com.al4st0r12.aion2stats",
-  "Version": "1.4.0.0",
+  "Version": "1.5.0.0",
   "URL": "https://bbaion.nightclubcity.de/"
 }

@@ -10,7 +10,8 @@ import streamDeck, {
 	SingletonAction,
 } from "@elgato/streamdeck";
 import { lookupCharacter, type CharacterStats } from "../aion2-api";
-import { failedStatus, idleStatus, onlineStatus, pendingStatus, placeholderSvg, statsSvg, type ProfileStatus } from "./character-display";
+import { getProfileImageDataUri } from "../profile-image-api";
+import { failedStatus, idleStatus, onlineStatus, pendingStatus, placeholderSvg, profileImageSvg, statsSvg, type ProfileStatus } from "./character-display";
 
 type Settings = {
 	characterName?: string;
@@ -33,6 +34,9 @@ type KeyInstanceState = {
 	lastStats?: CharacterStats;
 	lastUpdatedAt?: Date;
 	previousStats?: CharacterStats;
+	showingProfileImage?: boolean;
+	profileImage?: { url: string; dataUri: string };
+	imageRequest?: { key: string };
 	request?: { key: string };
 	status: ProfileStatus;
 };
@@ -84,13 +88,56 @@ function sendStatus(instance: KeyInstanceState): void {
 	}).catch((error) => streamDeck.logger.debug("Status konnte nicht gesendet werden: " + String(error)));
 }
 
-function renderStatus(instance: KeyInstanceState, status: ProfileStatus): void {
-	instance.status = status;
-	const image = instance.lastStats
-		? statsSvg(instance.lastStats, status, instance.previousStats, instance.lastUpdatedAt)
-		: placeholderSvg(status, instance.settings.server?.trim() ?? "");
+function setKeyImage(instance: KeyInstanceState, image: string): void {
 	void instance.action.setImage("data:image/svg+xml," + encodeURIComponent(image))
 		.catch((error) => streamDeck.logger.debug("Tastenbild konnte nicht gesendet werden: " + String(error)));
+}
+
+function renderProfileImage(instance: KeyInstanceState): void {
+	const stats = instance.lastStats;
+	if (!stats) return;
+	const imageUrl = stats.profileImageUrl;
+	if (!imageUrl) {
+		setKeyImage(instance, profileImageSvg(stats, instance.status, undefined, "KEIN PROFILBILD"));
+		return;
+	}
+	if (instance.profileImage?.url === imageUrl) {
+		setKeyImage(instance, profileImageSvg(stats, instance.status, instance.profileImage.dataUri));
+		return;
+	}
+	if (instance.profileImage) instance.profileImage = undefined;
+
+	const key = profileSettingsKey(instance.settings) + ":" + imageUrl;
+	if (instance.imageRequest?.key === key) return;
+	const request = { key };
+	instance.imageRequest = request;
+	setKeyImage(instance, profileImageSvg(stats, instance.status, undefined, "PROFILBILD WIRD GELADEN"));
+	void getProfileImageDataUri(imageUrl).then((dataUri) => {
+		if (instances.get(instance.action.id) !== instance || instance.imageRequest !== request) return;
+		instance.profileImage = { url: imageUrl, dataUri };
+		if (instance.showingProfileImage) {
+			setKeyImage(instance, profileImageSvg(instance.lastStats ?? stats, instance.status, dataUri));
+		}
+	}).catch((error) => {
+		if (instances.get(instance.action.id) === instance && instance.imageRequest === request && instance.showingProfileImage) {
+			setKeyImage(instance, profileImageSvg(instance.lastStats ?? stats, instance.status, undefined, "BILD NICHT LADBAR"));
+		}
+		streamDeck.logger.debug("AION-2-Profilbild konnte nicht geladen werden: " + String(error));
+	}).finally(() => {
+		if (instance.imageRequest === request) instance.imageRequest = undefined;
+	});
+}
+
+function renderStatus(instance: KeyInstanceState, status: ProfileStatus): void {
+	instance.status = status;
+	if (instance.showingProfileImage && instance.lastStats) {
+		renderProfileImage(instance);
+	} else {
+		const image = instance.lastStats
+			? statsSvg(instance.lastStats, status, instance.previousStats, instance.lastUpdatedAt)
+			: placeholderSvg(status, instance.settings.server?.trim() ?? "");
+		setKeyImage(instance, image);
+	}
 	sendStatus(instance);
 }
 
@@ -179,6 +226,9 @@ export class CharacterStatsAction extends SingletonAction<Settings> {
 			instance.lastStats = history.lastStats;
 			instance.lastUpdatedAt = history.lastUpdatedAt;
 			instance.previousStats = undefined;
+			instance.showingProfileImage = false;
+			instance.profileImage = undefined;
+			instance.imageRequest = undefined;
 			instance.request = undefined;
 		}
 		if (profileChanged || intervalChanged) updateInterval(instance);
@@ -198,7 +248,14 @@ export class CharacterStatsAction extends SingletonAction<Settings> {
 
 	override onKeyDown(ev: KeyDownEvent<Settings>): void {
 		const instance = instances.get(ev.action.id);
-		if (instance) void refresh(instance);
+		if (!instance) return;
+		if (!instance.lastStats) {
+			void refresh(instance);
+			return;
+		}
+		instance.showingProfileImage = !instance.showingProfileImage;
+		renderStatus(instance, instance.status);
+		void refresh(instance);
 	}
 
 	override onPropertyInspectorDidAppear(ev: PropertyInspectorDidAppearEvent<Settings>): void {

@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 1.5.0 — Profilbild auf der Charaktertaste
+
+- Die Charaktertaste zeigt beim Laden weiterhin zuerst Kampfkraft, Item-Level, Änderungen, Server, Verbindungsstatus und Abrufzeit.
+- Ein Tastendruck wechselt zum aktuellen öffentlichen Profilbild des ausgewählten Charakters. Erneutes Drücken zeigt wieder die Werte.
+- Jeder Tastendruck aktualisiert weiterhin die Charakterwerte. Das Profilbild wird bei Bedarf geladen und für 30 Minuten im Arbeitsspeicher zwischengespeichert.
+- Fehlt ein Profilbild oder kann es nicht geladen werden, zeigt die Taste einen passenden Hinweis. Es wird kein Bild dauerhaft in den Einstellungen gespeichert.
+
 ## 1.4.0 — Abyss-Korridor-Zeitplan
 
 - Neue Taste mit Countdown zum nächsten geplanten Artefaktkampf (Donnerstag und Samstag, 21:00 Uhr in der gewählten Serverregion).

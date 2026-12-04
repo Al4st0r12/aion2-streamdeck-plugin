@@ -158,6 +158,44 @@ ${statRow(78, "ITEM-LEVEL", data.gearScore, iconData("profile_level_icon_pc.png"
 ${footer(data.serverName, status, lastUpdatedAt)}`);
 }
 
+export function profileImageSvg(
+	data: CharacterStats,
+	status: ProfileStatus,
+	imageDataUri?: string,
+	message = "PROFILBILD NICHT VERFÜGBAR",
+): string {
+	const classData = classInfo(data.className);
+	const classIcon = classData.icon ? iconData(classData.icon) : "";
+	const identity = keyLabel(data.serverName + " · " + classData.label, 25);
+	const name = keyLabel(data.name, 18);
+	const messageSize = fitText(message, 116, 10);
+	const content = imageDataUri
+		? [
+			'<image x="7" y="7" width="130" height="130" href="', imageDataUri,
+			'" preserveAspectRatio="xMidYMid slice" clip-path="url(#profileCrop)"/>',
+			'<rect x="7" y="7" width="130" height="25" rx="10" fill="#08111c" opacity=".8"/>',
+			'<rect x="7" y="103" width="130" height="34" fill="url(#profileShade)"/>',
+			'<text x="72" y="23" fill="#f3d991" font-size="8" text-anchor="middle">AION 2 · PROFILBILD</text>',
+			'<text x="72" y="117" fill="#ffffff" font-size="11" text-anchor="middle">', name, '</text>',
+			'<text x="72" y="128" fill="#d6e2ed" font-size="7.5" text-anchor="middle">', identity, '</text>',
+			'<text x="72" y="136" fill="', statusColors[status.kind], '" font-size="6.3" text-anchor="middle">DRÜCKEN: ZURÜCK ZU WERTEN</text>',
+		].join("")
+		: [
+			'<rect x="7" y="7" width="130" height="130" rx="11" fill="#111b2b" stroke="#405064"/>',
+			classIcon
+				? '<image x="47" y="20" width="50" height="50" href="' + classIcon + '" preserveAspectRatio="xMidYMid meet"/>'
+				: '<text x="72" y="49" fill="#aee9f8" font-size="11" text-anchor="middle">AION 2</text>',
+			'<text x="72" y="87" fill="#f5f8ff" font-size="11" text-anchor="middle">', name, '</text>',
+			'<text x="72" y="100" fill="#d6e2ed" font-size="7.5" text-anchor="middle">', identity, '</text>',
+			'<text x="72" y="117" fill="#f3d991" font-size="', String(messageSize), '" text-anchor="middle">', keyLabel(message, 28), '</text>',
+			'<text x="72" y="132" fill="#bdcfe1" font-size="6.3" text-anchor="middle">DRÜCKEN: ZURÜCK ZU WERTEN</text>',
+		].join("");
+	return keyFace("#d5ba74", content, [
+		'<clipPath id="profileCrop"><rect x="7" y="7" width="130" height="130" rx="11"/></clipPath>',
+		'<linearGradient id="profileShade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#08111c" stop-opacity="0"/><stop offset="1" stop-color="#08111c" stop-opacity=".96"/></linearGradient>',
+	].join(""));
+}
+
 export function placeholderSvg(status: ProfileStatus, server: string): string {
 	const title = status.title.toLocaleUpperCase();
 	const titleSize = Math.min(12.5, 194 / Math.min(title.length, 32));
