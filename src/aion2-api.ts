@@ -52,7 +52,7 @@ type CharacterResponse = {
 	};
 };
 
-const USER_AGENT = "AION2StreamDeckStats/1.5.0 (read-only public profile display)";
+const USER_AGENT = "AION2StreamDeckStats/1.5.1 (read-only public profile display)";
 const CACHE_TTL_MS = 60_000;
 const responseCache = new Map<string, { expiresAt: number; value: FetchedProfile }>();
 const inFlight = new Map<string, Promise<FetchedProfile>>();

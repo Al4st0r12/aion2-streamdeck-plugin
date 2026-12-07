@@ -1,5 +1,10 @@
 # Änderungsprotokoll
 
+## 1.5.1 — Dimensionsüberfall-Logo freigestellt
+
+- Das Dimensionsüberfall-Logo hat jetzt einen transparenten Hintergrund und bleibt auf der Stream-Deck-Taste klar erkennbar.
+- Ein kleiner visueller Hotfix; Charakterprofile, Timer und Einstellungen bleiben unverändert.
+
 ## 1.5.0 — Profilbild auf der Charaktertaste
 
 - Die Charaktertaste zeigt beim Laden weiterhin zuerst Kampfkraft, Item-Level, Änderungen, Server, Verbindungsstatus und Abrufzeit.
