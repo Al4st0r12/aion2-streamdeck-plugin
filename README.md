@@ -4,7 +4,7 @@
 
 ![AION 2 Stats Banner](assets/brand/plugin-banner.png)
 
-[**Version 1.5.1 herunterladen**](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/download/v1.5.1/AION-2-Stats-1.5.1.streamDeckPlugin) · [Änderungen](CHANGELOG.md) · [Alle Versionen](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases) · [BBAION](https://bbaion.nightclubcity.de/)
+[**Version 1.5.2 herunterladen**](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases/download/v1.5.2/AION-2-Stats-1.5.2.streamDeckPlugin) · [Änderungen](CHANGELOG.md) · [Alle Versionen](https://github.com/Al4st0r12/aion2-streamdeck-plugin/releases) · [BBAION](https://bbaion.nightclubcity.de/)
 
 ## Was die Tasten anzeigen
 
@@ -19,10 +19,12 @@ Die Eventtasten haben getrennte Einstellungen für Region, Vorwarnung, Zusatzton
 
 Die Charaktertaste zeigt Kampfkraft und Item-Level in zwei Zeilen. Die Änderungen stehen direkt beim jeweiligen Wert. In der Fußzeile stehen Server, Status und Uhrzeit des letzten erfolgreichen Abrufs. Mit einem Tastendruck wechselst du zum öffentlichen Profilbild des ausgewählten Charakters; ein weiterer Druck zeigt wieder die Werte. Jeder Druck aktualisiert weiterhin die Profildaten. Das Bild wird bei Bedarf geladen und bis zu 30 Minuten im Arbeitsspeicher zwischengespeichert. Es wird nicht in den Stream-Deck-Einstellungen abgelegt.
 
+Die Charakterprofilsuche berücksichtigt jetzt direkt den gewählten Server und lädt weitere Trefferseiten, falls der exakte Name nicht unter den ersten Ergebnissen steht.
+
 ## Installation
 
 1. Stream Deck 7.1 oder neuer unter Windows oder macOS öffnen.
-2. Die Datei `AION-2-Stats-1.5.1.streamDeckPlugin` herunterladen und doppelklicken.
+2. Die Datei `AION-2-Stats-1.5.2.streamDeckPlugin` herunterladen und doppelklicken.
 3. Die gewünschten Aktionen aus **AION 2 Stats** auf freie Tasten ziehen.
 4. Für die Charaktertaste den Charakternamen und die Region auswählen. Wenn der Name mehrfach vorkommt, zusätzlich den Server eintragen. Die Taste aktualisiert sich standardmäßig alle fünf Minuten. Ein Tastendruck wechselt zwischen Werte- und Profilbildansicht und fragt die Werte sofort erneut ab.
 

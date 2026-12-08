@@ -10,7 +10,7 @@ function isAllowedHost(hostname: string): boolean {
 
 async function downloadProfileImage(url: string): Promise<string> {
 	const response = await fetch(url, {
-		headers: { Accept: "image/jpeg,image/png,image/webp", "User-Agent": "AION2StreamDeckStats/1.5.1 (read-only public profile display)" },
+		headers: { Accept: "image/jpeg,image/png,image/webp", "User-Agent": "AION2StreamDeckStats/1.5.2 (read-only public profile display)" },
 		signal: AbortSignal.timeout(15_000),
 	});
 	if (!response.ok) throw new Error("HTTP " + response.status);

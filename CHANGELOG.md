@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 1.5.2 — Charakter-Such-Hotfix
+
+- Die Profilsuche löst den ausgewählten Server jetzt über die offizielle AION-2-Serverliste auf und übergibt die Server-ID direkt.
+- Weitere Suchseiten werden berücksichtigt, wenn der exakte Charaktername nicht sofort unter den ersten Treffern erscheint.
+- Behebt unter anderem den Abruf von Asmo auf Tiamat (EU).
+
 ## 1.5.1 — Dimensionsüberfall-Logo freigestellt
 
 - Das Dimensionsüberfall-Logo hat jetzt einen transparenten Hintergrund und bleibt auf der Stream-Deck-Taste klar erkennbar.

@@ -31,6 +31,19 @@ type SearchResult = {
 
 type SearchResponse = {
 	list?: SearchResult[];
+	pagination?: {
+		page?: number | string;
+		size?: number | string;
+		total?: number | string;
+		endPage?: number | string;
+	};
+};
+
+type ServerListResponse = {
+	serverList?: Array<{
+		serverId?: number | string;
+		serverName?: string;
+	}>;
 };
 
 type CharacterResponse = {
@@ -52,10 +65,13 @@ type CharacterResponse = {
 	};
 };
 
-const USER_AGENT = "AION2StreamDeckStats/1.5.1 (read-only public profile display)";
+const USER_AGENT = "AION2StreamDeckStats/1.5.2 (read-only public profile display)";
 const CACHE_TTL_MS = 60_000;
+const SERVER_CACHE_TTL_MS = 30 * 60_000;
 const responseCache = new Map<string, { expiresAt: number; value: FetchedProfile }>();
 const inFlight = new Map<string, Promise<FetchedProfile>>();
+const serverListCache = new Map<string, { expiresAt: number; value: Map<string, string> }>();
+const serverListInFlight = new Map<string, Promise<Map<string, string>>>();
 
 function stripMarkup(value: string): string {
 	return value.replace(/<[^>]*>/g, "").trim();
@@ -114,19 +130,106 @@ function publicProfileImageUrl(value?: string): string | undefined {
 	}
 }
 
-async function lookupUncached(characterName: string, server: string, region: AionRegion): Promise<CharacterStats> {
-	const searchUrl = new URL("https://api-search.plaync.com/aion2global/search/v2/character");
-	searchUrl.search = new URLSearchParams({ keyword: characterName, region, localeInfo: "en-US" }).toString();
-	const search = await getJson<SearchResponse>(searchUrl);
-	if (search.list != null && !Array.isArray(search.list)) {
+async function loadServerIds(region: AionRegion): Promise<Map<string, string>> {
+	const cached = serverListCache.get(region);
+	if (cached && cached.expiresAt > Date.now()) return cached.value;
+
+	const existing = serverListInFlight.get(region);
+	if (existing) return existing;
+
+	const url = new URL("https://aion2.plaync.com/en-us/api/gameinfo/servers");
+	url.search = new URLSearchParams({ region, lang: "en-US" }).toString();
+	const pending = getJson<ServerListResponse>(url)
+		.then((response) => {
+			if (!Array.isArray(response.serverList)) {
+				throw new ProfileLookupError("unavailable", "Die offizielle AION-2-Serverliste konnte nicht gelesen werden.");
+			}
+			const servers = new Map<string, string>();
+			for (const server of response.serverList) {
+				const name = typeof server.serverName === "string" ? stripMarkup(server.serverName) : "";
+				const id = server.serverId === undefined || server.serverId === null ? "" : String(server.serverId);
+				if (name && id) servers.set(name.toLocaleLowerCase(), id);
+			}
+			serverListCache.set(region, { expiresAt: Date.now() + SERVER_CACHE_TTL_MS, value: servers });
+			return servers;
+		})
+		.finally(() => serverListInFlight.delete(region));
+	serverListInFlight.set(region, pending);
+	return pending;
+}
+
+async function resolveServerId(serverName: string, region: AionRegion): Promise<string | undefined> {
+	const cleanServerName = serverName.trim();
+	if (!cleanServerName) return undefined;
+	try {
+		const servers = await loadServerIds(region);
+		return servers.get(cleanServerName.toLocaleLowerCase());
+	} catch {
+		// If server metadata is temporarily unavailable, continue with the paginated character search.
+		return undefined;
+	}
+}
+
+async function searchCharacters(
+	characterName: string,
+	serverName: string,
+	region: AionRegion,
+	serverId?: string,
+): Promise<SearchResult[]> {
+	const exactName = characterName.toLocaleLowerCase();
+	const exactServer = serverName.trim().toLocaleLowerCase();
+	const results: SearchResult[] = [];
+	const baseParams = { keyword: characterName, region, localeInfo: "en-US", size: "100" };
+	const firstUrl = new URL("https://api-search.plaync.com/aion2global/search/v2/character");
+	const firstParams = new URLSearchParams({ ...baseParams, page: "1" });
+	if (serverId) firstParams.set("serverId", serverId);
+	firstUrl.search = firstParams.toString();
+	const firstResponse = await getJson<SearchResponse>(firstUrl);
+	if (firstResponse.list != null && !Array.isArray(firstResponse.list)) {
 		throw new ProfileLookupError("unavailable", "Die Charaktersuche von AION 2 hat eine ungültige Antwort gesendet. Versuche es später erneut.");
 	}
-	const nameMatches = (search.list ?? []).filter((result) => typeof result?.name === "string" &&
+	results.push(...(firstResponse.list ?? []));
+
+	const isTargetFound = () => results.some((result) =>
+		typeof result?.name === "string" &&
+		stripMarkup(result.name).toLocaleLowerCase() === exactName &&
+		(!exactServer || (typeof result.serverName === "string" && result.serverName.toLocaleLowerCase() === exactServer)));
+	const reportedEndPage = Number(firstResponse.pagination?.endPage);
+	const endPage = Number.isFinite(reportedEndPage) && reportedEndPage > 0 ? Math.floor(reportedEndPage) : 1;
+	const maxPages = Math.min(endPage, 20);
+	for (let page = 2; page <= maxPages && !isTargetFound(); page += 1) {
+		const pageUrl = new URL("https://api-search.plaync.com/aion2global/search/v2/character");
+		const pageParams = new URLSearchParams({ ...baseParams, page: String(page) });
+		if (serverId) pageParams.set("serverId", serverId);
+		pageUrl.search = pageParams.toString();
+		const pageResponse = await getJson<SearchResponse>(pageUrl);
+		if (pageResponse.list != null && !Array.isArray(pageResponse.list)) {
+			throw new ProfileLookupError("unavailable", "Die Charaktersuche von AION 2 hat eine ungültige Antwort gesendet. Versuche es später erneut.");
+		}
+		results.push(...(pageResponse.list ?? []));
+	}
+	return results;
+}
+
+async function lookupUncached(characterName: string, server: string, region: AionRegion): Promise<CharacterStats> {
+	const serverId = await resolveServerId(server, region);
+	let searchResults = await searchCharacters(characterName, server, region, serverId);
+	let nameMatches = searchResults.filter((result) => typeof result?.name === "string" &&
 		stripMarkup(result.name).toLocaleLowerCase() === characterName.toLocaleLowerCase());
-	const exactMatches = nameMatches.filter((result) => {
+	let exactMatches = nameMatches.filter((result) => {
 		if (typeof result.characterId !== "string" || !result.characterId || !result.serverId || typeof result.serverName !== "string" || !result.serverName) return false;
 		return !server || result.serverName.toLocaleLowerCase() === server.toLocaleLowerCase();
 	});
+	if (exactMatches.length === 0 && serverId) {
+		// A server-filtered response is authoritative for the target; a global search provides useful alternate-server hints.
+		searchResults = await searchCharacters(characterName, "", region);
+		nameMatches = searchResults.filter((result) => typeof result?.name === "string" &&
+			stripMarkup(result.name).toLocaleLowerCase() === characterName.toLocaleLowerCase());
+		exactMatches = nameMatches.filter((result) => {
+			if (typeof result.characterId !== "string" || !result.characterId || !result.serverId || typeof result.serverName !== "string" || !result.serverName) return false;
+			return !server || result.serverName.toLocaleLowerCase() === server.toLocaleLowerCase();
+		});
+	}
 
 	if (exactMatches.length === 0) {
 		const availableServers = [...new Set(nameMatches.map((match) => match.serverName).filter((name): name is string => typeof name === "string" && name.length > 0))];
